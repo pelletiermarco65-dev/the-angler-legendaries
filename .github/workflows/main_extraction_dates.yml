@@ -1,0 +1,58 @@
+name: The Angler - Extraction dates
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Examiner les captures et leurs dates
+        shell: bash
+        run: |
+          python - <<'PY'
+          import html
+          import re
+          import urllib.request
+          from datetime import datetime, timezone
+
+          url = 'https://hub.theangler.org/'
+          req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+          with urllib.request.urlopen(req, timeout=30) as response:
+              page = response.read().decode('utf-8', errors='replace')
+              print('HTTP:', response.status)
+              print('Caracteres:', len(page))
+          print('Verification UTC:', datetime.now(timezone.utc).isoformat())
+
+          names = {
+              'Golden Ridge': ['Big Larry', 'Goldstein', 'Sidewinder'],
+              'Trollsporet': ['Kalle Paul', 'Speilfinne', 'Store Henrik'],
+              'Aguas Claras': ['Alejandro Magno', 'El Matador', 'La Mostrenca'],
+              'Izilo Zasendulo': ['Grootslang', 'Mamlambo', 'Karoo Mermaid'],
+              'Kamuibetsu': ['Amemasu', 'Goto the Immortal', 'Koi no Takinobori'],
+          }
+          # Diagnostic only: find catch links, not every occurrence of a fish name.
+          pattern = re.compile(r'href=["\']([^"\']*/catch/[^"\']+)["\']', re.I)
+          found = list(pattern.finditer(page))
+          print('Liens de captures:', len(found))
+          for m in found[:30]:
+              fragment = page[m.start():min(len(page), m.end()+2200)]
+              # Stop before the next catch link to avoid mixing different catches.
+              nxt = pattern.search(fragment, m.end()-m.start())
+              if nxt:
+                  fragment = fragment[:nxt.start()]
+              cleaned = html.unescape(re.sub(r'<[^>]*>', ' ', fragment))
+              cleaned = re.sub(r'\s+', ' ', cleaned).strip()
+              fish = next((name for group in names.values() for name in group
+                           if re.search(re.escape(name), cleaned, re.I)), None)
+              date_hits = re.findall(r'\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}(?::\d{2})?)?', fragment)
+              print('CAPTURE:', html.unescape(m.group(1)))
+              print('POISSON:', fish or 'Non determine')
+              print('DATES BRUTES:', ', '.join(date_hits[:3]) or 'Aucune')
+              print('EXTRAIT:', cleaned[:450])
+              print()
+          print('FIN DU DIAGNOSTIC - aucune rotation publiee')
+          PY
