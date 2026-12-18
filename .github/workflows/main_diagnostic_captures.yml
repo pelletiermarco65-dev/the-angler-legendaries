@@ -1,0 +1,53 @@
+name: The Angler - Diagnostic captures
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Examiner les captures recentes
+        shell: bash
+        run: |
+          python - <<'PY'
+          import urllib.request, re, html, json
+          from datetime import datetime, timezone
+          from pathlib import Path
+          url='https://hub.theangler.org/'
+          req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
+          with urllib.request.urlopen(req,timeout=30) as r:
+              page=r.read().decode('utf-8','replace')
+              print('HTTP:',r.status)
+          pattern=re.compile(r'href=["\'](https://hub\.theangler\.org/catch/[^"\']+)["\']',re.I)
+          matches=list(pattern.finditer(page))
+          entries=[]
+          for i,m in enumerate(matches):
+              end=matches[i+1].start() if i+1<len(matches) else min(len(page),m.end()+2500)
+              fragment=page[m.end():end]
+              # Only text before the next catch link belongs to this catch.
+              text=html.unescape(re.sub(r'<[^>]+>',' ',fragment))
+              text=re.sub(r'\s+',' ',text).strip()
+              date=re.search(r'(\d{4}-\d{2}-\d{2} \d{2}:\d{2}) UTC',text)
+              before=text[:date.start()].strip() if date else text[:200]
+              parts=re.match(r'(.+?) (Legendary|Diamond|Gold|Silver|Bronze) by (.+?) in (.+)$',before,re.I)
+              item={'url':html.unescape(m.group(1)),'date_utc':date.group(1) if date else None,'raw':before[:220]}
+              if parts:
+                  item.update({'fish':parts.group(1),'rank':parts.group(2),'angler':parts.group(3),'reserve':parts.group(4)})
+              entries.append(item)
+          output={'checked_at_utc':datetime.now(timezone.utc).isoformat(),'source':url,'captures':entries}
+          Path('captures_diagnostic.json').write_text(json.dumps(output,ensure_ascii=False,indent=2),encoding='utf-8')
+          print('Captures:',len(entries))
+          for e in entries:
+              print(e.get('date_utc'), '|',e.get('reserve','?'),'|',e.get('fish','?'),'|',e.get('rank','?'))
+          print('Diagnostic uniquement : aucun poisson actif confirme.')
+          PY
+      - name: Telecharger le diagnostic JSON
+        uses: actions/upload-artifact@v4
+        with:
+          name: captures-diagnostic
+          path: captures_diagnostic.json
+          retention-days: 7
