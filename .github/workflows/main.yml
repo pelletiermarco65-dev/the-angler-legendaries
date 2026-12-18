@@ -1,0 +1,18 @@
+name: The Angler - Test automatique
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Vérifier le fonctionnement
+        run: |
+          echo "GitHub Actions fonctionne !"
+          echo "Projet : The Angler"
+          date -u
