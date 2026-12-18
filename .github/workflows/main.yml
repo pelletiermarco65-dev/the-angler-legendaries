@@ -1,4 +1,4 @@
-name: The Angler - Test automatique
+name: The Angler - Test Hub
 
 on:
   workflow_dispatch:
@@ -11,8 +11,34 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Vérifier le fonctionnement
+      - name: Tester The Angler Hub
         run: |
-          echo "GitHub Actions fonctionne !"
-          echo "Projet : The Angler"
-          date -u
+          python - <<'PY'
+          import urllib.request
+          import urllib.error
+
+          url = "https://hub.theangler.org/"
+
+          req = urllib.request.Request(
+              url,
+              headers={
+                  "User-Agent": "Mozilla/5.0"
+              }
+          )
+
+          try:
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  html = r.read().decode(
+                      "utf-8", errors="replace"
+                  )
+                  print("HTTP :", r.status)
+                  print("Taille :", len(html))
+                  print("Goldstein présent :",
+                        "Goldstein" in html)
+                  print("Store Henrik présent :",
+                        "Store Henrik" in html)
+
+          except Exception as e:
+              print("ERREUR :", str(e))
+              raise
+          PY
