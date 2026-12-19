@@ -1,0 +1,101 @@
+{
+  "generated_at_utc": "2026-12-18T23:37:50.443091+00:00",
+  "source": "https://hub.theangler.org/",
+  "status": "historical_reference",
+  "rotation_start_utc": "2026-12-16T00:00:00+00:00",
+  "rotation_end_utc": "2026-12-23T00:00:00+00:00",
+  "note": "Référence historique non actualisée automatiquement",
+  "reserves": [
+    {
+      "reserve": "Golden Ridge Reserve",
+      "candidate": "Goldstein",
+      "status": "historical_reference",
+      "captures": [
+        {
+          "fish": "Goldstein",
+          "angler": "awarenorthman",
+          "reserve": "Golden Ridge Reserve",
+          "url": "https://hub.theangler.org/catch/35fba3b1-bcd3-4caa-97e8-653ec9fe481b",
+          "date_utc": "2026-12-17 10:36"
+        }
+      ]
+    },
+    {
+      "reserve": "Trollsporet Nature Reserve",
+      "candidate": "Store Henrik",
+      "status": "historical_reference",
+      "captures": [
+        {
+          "fish": "Store Henrik",
+          "angler": "Water Dragon",
+          "reserve": "Trollsporet Nature Reserve",
+          "url": "https://hub.theangler.org/catch/80492c98-5655-45ad-9e4c-8c2c62790682",
+          "date_utc": "2026-12-18 11:38"
+        },
+        {
+          "fish": "Store Henrik",
+          "angler": "awarenorthman",
+          "reserve": "Trollsporet Nature Reserve",
+          "url": "https://hub.theangler.org/catch/588cfdd3-55a5-4a85-9410-3ac3aa2054ad",
+          "date_utc": "2026-12-17 07:43"
+        }
+      ]
+    },
+    {
+      "reserve": "Aguas Claras Municipio",
+      "candidate": "El Matador",
+      "status": "historical_reference",
+      "captures": [
+        {
+          "fish": "El Matador",
+          "angler": "awarenorthman",
+          "reserve": "Aguas Claras Municipio",
+          "url": "https://hub.theangler.org/catch/cc0a7fc2-2d2f-4d28-937c-6c1d351243db",
+          "date_utc": "2026-12-17 23:45"
+        }
+      ]
+    },
+    {
+      "reserve": "Izilo Zasendulo",
+      "candidate": "Grootslang",
+      "status": "historical_reference",
+      "captures": [
+        {
+          "fish": "Grootslang",
+          "angler": "awarenorthman",
+          "reserve": "Izilo Zasendulo",
+          "url": "https://hub.theangler.org/catch/97c06279-ce73-4e1f-ab85-6d71199e4eaa",
+          "date_utc": "2026-12-17 08:28"
+        }
+      ]
+    },
+    {
+      "reserve": "Kamuibetsu National Park",
+      "candidate": "Koi no Takinobori",
+      "status": "historical_reference",
+      "captures": [
+        {
+          "fish": "Koi no Takinobori",
+          "angler": "MADMAKIS MOD",
+          "reserve": "Kamuibetsu National Park",
+          "url": "https://hub.theangler.org/catch/8a308a73-03c3-49b2-b90c-7a74b09e3ac2",
+          "date_utc": "2026-12-17 23:19"
+        },
+        {
+          "fish": "Koi no Takinobori",
+          "angler": "Water Dragon",
+          "reserve": "Kamuibetsu National Park",
+          "url": "https://hub.theangler.org/catch/58a9b010-8dbf-41a1-8a33-4454a4a2125c",
+          "date_utc": "2026-12-17 05:22"
+        },
+        {
+          "fish": "Koi no Takinobori",
+          "angler": "awarenorthman",
+          "reserve": "Kamuibetsu National Park",
+          "url": "https://hub.theangler.org/catch/7a75fbb2-7d72-4e8b-8cef-dbfb6889b49f",
+          "date_utc": "2026-12-17 08:20"
+        }
+      ]
+    }
+  ]
+}
