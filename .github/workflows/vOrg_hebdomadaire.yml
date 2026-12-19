@@ -1,0 +1,47 @@
+name: The Angler - vOrg captures cumulatives
+on:
+  workflow_dispatch:
+  schedule:
+    # Thursday 07:00 and 19:00, Friday 07:00 and 19:00, Saturday 07:00 Laval.
+    # Both UTC offsets are scheduled; the local-time guard selects the right one.
+    - cron: '0 0,11,12,23 * * 4,5,6'
+permissions:
+  contents: write
+concurrency:
+  group: the-angler-vorg
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verifier le calendrier de Laval
+        id: horaire
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          python - <<'PYCODE'
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          import os
+          local = datetime.now(ZoneInfo('America/Toronto'))
+          valid = (local.weekday() == 3 and local.hour in (7, 19)) or (local.weekday() == 4 and local.hour in (7, 19)) or (local.weekday() == 5 and local.hour == 7)
+          run = os.environ['EVENT_NAME'] == 'workflow_dispatch' or valid
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('run=' + str(run).lower() + '\n')
+          print('Heure Laval:',local.isoformat(),'exécuter:',run)
+          PYCODE
+      - uses: actions/checkout@v4
+        if: steps.horaire.outputs.run == 'true'
+      - name: Accumuler les captures et actualiser le JSON
+        if: steps.horaire.outputs.run == 'true'
+        run: python update_vOrg.py
+      - name: Publier les deux JSON
+        if: steps.horaire.outputs.run == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rotation_vOrg.json captures_vOrg.json
+          if ! git diff --cached --quiet; then
+            git commit -m "vOrg: captures cumulatives et rotation probable"
+            git push
+          fi
