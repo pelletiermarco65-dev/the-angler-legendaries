@@ -1,14 +1,35 @@
 {
   "window_start_utc": "2026-12-24T05:00:00+00:00",
   "window_end_utc": "2026-12-31T05:00:00+00:00",
-  "updated_at_utc": "2026-12-24T12:44:02.842550+00:00",
+  "updated_at_utc": "2026-12-25T00:40:40.089424+00:00",
   "captures": [
+    {
+      "fish": "Kalle Paul the Dominator",
+      "angler": "MADMAKIS MOD",
+      "reserve": "Trollsporet Nature Reserve",
+      "date_utc": "2026-12-24T15:25:00+00:00",
+      "url": "https://hub.theangler.org/catch/b36a23ac-3d92-412f-8b9f-0d5164e33738"
+    },
+    {
+      "fish": "Goto the Immortal",
+      "angler": "awarenorthman",
+      "reserve": "Kamuibetsu National Park",
+      "date_utc": "2026-12-24T12:28:00+00:00",
+      "url": "https://hub.theangler.org/catch/b1b826d7-a4c9-4d71-a65b-1bca28fdc6d3"
+    },
     {
       "fish": "La Mostrenca",
       "angler": "awarenorthman",
       "reserve": "Aguas Claras Municipio",
       "date_utc": "2026-12-24T12:17:00+00:00",
       "url": "https://hub.theangler.org/catch/973fc00c-0e44-4322-89ce-336a72b9b51e"
+    },
+    {
+      "fish": "Goto the Immortal",
+      "angler": "Water Dragon",
+      "reserve": "Kamuibetsu National Park",
+      "date_utc": "2026-12-24T12:08:00+00:00",
+      "url": "https://hub.theangler.org/catch/a389bda4-6959-457e-85d5-66186f04c41c"
     },
     {
       "fish": "Kalle Paul the Dominator",
