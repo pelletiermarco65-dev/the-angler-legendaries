@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-25T00:40:40.089424+00:00",
+  "generated_at_utc": "2026-12-25T12:38:41.189692+00:00",
   "source": "https://hub.theangler.org/",
   "rotation_start_utc": "2026-12-24T05:00:00+00:00",
   "rotation_end_utc": "2026-12-31T05:00:00+00:00",
@@ -32,6 +32,13 @@
       ],
       "status": "probable",
       "captures": [
+        {
+          "fish": "Kalle Paul the Dominator",
+          "angler": "Water Dragon",
+          "reserve": "Trollsporet Nature Reserve",
+          "date_utc": "2026-12-25T11:15:00+00:00",
+          "url": "https://hub.theangler.org/catch/9b1960c1-55aa-41da-adea-cab9f74abc03"
+        },
         {
           "fish": "Kalle Paul the Dominator",
           "angler": "MADMAKIS MOD",
@@ -67,10 +74,20 @@
     },
     {
       "reserve": "Izilo Zasendulo",
-      "candidate": null,
-      "candidates": [],
-      "status": "pending",
-      "captures": []
+      "candidate": "Mamlambo",
+      "candidates": [
+        "Mamlambo"
+      ],
+      "status": "probable",
+      "captures": [
+        {
+          "fish": "Mamlambo",
+          "angler": "awarenorthman",
+          "reserve": "Izilo Zasendulo",
+          "date_utc": "2026-12-25T12:21:00+00:00",
+          "url": "https://hub.theangler.org/catch/131b2fd1-9a9e-4eae-8df2-12d950fe6ed6"
+        }
+      ]
     },
     {
       "reserve": "Kamuibetsu National Park",

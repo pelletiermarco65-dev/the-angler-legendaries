@@ -1,8 +1,22 @@
 {
   "window_start_utc": "2026-12-24T05:00:00+00:00",
   "window_end_utc": "2026-12-31T05:00:00+00:00",
-  "updated_at_utc": "2026-12-25T00:40:40.089424+00:00",
+  "updated_at_utc": "2026-12-25T12:38:41.189692+00:00",
   "captures": [
+    {
+      "fish": "Mamlambo",
+      "angler": "awarenorthman",
+      "reserve": "Izilo Zasendulo",
+      "date_utc": "2026-12-25T12:21:00+00:00",
+      "url": "https://hub.theangler.org/catch/131b2fd1-9a9e-4eae-8df2-12d950fe6ed6"
+    },
+    {
+      "fish": "Kalle Paul the Dominator",
+      "angler": "Water Dragon",
+      "reserve": "Trollsporet Nature Reserve",
+      "date_utc": "2026-12-25T11:15:00+00:00",
+      "url": "https://hub.theangler.org/catch/9b1960c1-55aa-41da-adea-cab9f74abc03"
+    },
     {
       "fish": "Kalle Paul the Dominator",
       "angler": "MADMAKIS MOD",
